@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Agent LangGraph Pipeline Config — PolyQuant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1f7a1d568cce5193===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB68E',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#9B4500',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-dark-surface">
+
+    <!-- Shared Top Telemetry & Navigation Bar -->
+    <header class="sticky top-0 z-20 bg-dark-surface-container-lowest border-b border-dark-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-dark-primary text-dark-on-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">candlestick_chart</span>
+            </span>
+            <div>
+              <div class="flex items-center gap-gutter-sm">
+                <h1 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">PolyQuant Workstation</h1>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs bg-dark-surface-variant text-dark-on-surface-variant rounded-full px-gutter-sm py-gutter-xs font-body text-label-sm">
+                  <span data-design-text-token="label-sm">PAPER MODE</span>
+                </span>
+              </div>
+              <p class="font-mono text-mono-sm text-dark-on-surface-variant flex items-center gap-gutter-xs">
+                <span class="inline-block w-2 h-2 rounded-full bg-dark-secondary" aria-hidden="true"></span>
+                <span>CLOB WS · LangGraph v2.3-wf · aiosqlite</span>
+              </p>
+            </div>
+          </div>
+
+          <nav aria-label="Workstation views" class="hidden xl:flex items-center gap-gutter-xs bg-dark-surface-container-low border border-dark-outline-variant rounded p-gutter-xs">
+            <a href="../trading-workstation/TradingWorkstation.html" class="text-dark-on-surface-variant hover:text-dark-on-surface rounded-sm px-gutter-sm py-gutter-xs font-body text-label-sm">Live Terminal</a>
+            <a href="../backtest-calibration/BacktestCalibration.html" class="text-dark-on-surface-variant hover:text-dark-on-surface rounded-sm px-gutter-sm py-gutter-xs font-body text-label-sm">Backtest &amp; Calibration</a>
+            <a href="../strategy-upgrade/StrategyUpgrade.html" class="text-dark-on-surface-variant hover:text-dark-on-surface rounded-sm px-gutter-sm py-gutter-xs font-body text-label-sm">Strategy Upgrade</a>
+            <a href="../agent-pipeline/AgentPipeline.html" aria-current="page" class="bg-dark-surface-container-high text-dark-on-surface rounded-sm px-gutter-sm py-gutter-xs font-body text-label-sm">Agent Pipeline</a>
+          </nav>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md pr-gutter-md border-r border-dark-outline-variant">
+            <div>
+              <span class="block font-body text-label-sm text-dark-on-surface-variant">Simulated Equity</span>
+              <div class="flex items-baseline gap-gutter-sm">
+                <span class="font-mono text-headline-md text-dark-on-surface tabular-nums">$1,184.60</span>
+                <span class="font-mono text-mono-sm text-dark-secondary tabular-nums">+18.5%</span>
+              </div>
+            </div>
+            <svg width="96" height="32" viewBox="0 0 96 32" fill="none" aria-label="Equity sparkline" class="shrink-0">
+              <path d="M2 26 L12 24 L22 25 L32 19 L42 21 L52 15 L62 17 L72 11 L84 8 L94 4" stroke="#80D5CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M2 26 L12 24 L22 25 L32 19 L42 21 L52 15 L62 17 L72 11 L84 8 L94 4 L94 32 L2 32 Z" fill="#007068" fill-opacity="0.35"></path>
+            </svg>
+          </div>
+
+          <div class="flex items-center gap-gutter-lg">
+            <div>
+              <span class="block font-body text-label-sm text-dark-on-surface-variant">Win Rate</span>
+              <span class="font-mono text-title-md text-dark-on-surface tabular-nums">64.8%</span>
+            </div>
+            <div>
+              <span class="block font-body text-label-sm text-dark-on-surface-variant">Profit Factor</span>
+              <span class="font-mono text-title-md text-dark-secondary tabular-nums">1.84</span>
+            </div>
+            <div>
+              <span class="block font-body text-label-sm text-dark-on-surface-variant">Rolling Sharpe</span>
+              <span class="font-mono text-title-md text-dark-on-surface tabular-nums">1.42</span>
+            </div>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Sync live order book" class="inline-flex items-center justify-center w-9 h-9 bg-dark-surface-container-low text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface rounded transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[1440px] mx-auto p-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- LangGraph StateGraph Topology -->
+      <article class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-dark-on-surface">LangGraph Cyclic StateGraph Topology</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Service C (:8001) · Pydantic v2 structured I/O · Deterministic fallback enabled</p>
+          </div>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-dark-primary text-dark-on-primary hover:opacity-90 rounded px-gutter-md py-gutter-sm font-body text-label-lg transition-opacity duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Save Pipeline Config</span>
+          </button>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-gutter-sm">
+          <div class="bg-dark-surface-container-low border border-dark-secondary/40 rounded p-gutter-sm">
+            <span class="font-mono text-mono-sm text-dark-secondary">1. SIGNAL</span>
+            <h3 class="font-title text-title-md text-dark-on-surface">Market Signal</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Orderbook + momentum → ProbabilityEstimate</p>
+          </div>
+          <div class="bg-dark-surface-container-low border border-dark-primary/40 rounded p-gutter-sm">
+            <span class="font-mono text-mono-sm text-dark-primary">2. OSINT</span>
+            <h3 class="font-title text-title-md text-dark-on-surface">News &amp; GDELT</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Media narrative → SentimentDivergenceScore</p>
+          </div>
+          <div class="bg-dark-surface-container-low border border-dark-error/40 rounded p-gutter-sm">
+            <span class="font-mono text-mono-sm text-dark-error">3. GUARDRAIL</span>
+            <h3 class="font-title text-title-md text-dark-on-surface">Risk Agent</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Pure Python Kelly &amp; volume veto (Non-LLM)</p>
+          </div>
+          <div class="bg-dark-surface-container-low border border-dark-secondary/40 rounded p-gutter-sm">
+            <span class="font-mono text-mono-sm text-dark-secondary">4. ARBITER</span>
+            <h3 class="font-title text-title-md text-dark-on-surface">Portfolio Arbiter</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Synthesizes edge → TradeDecision</p>
+          </div>
+          <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded p-gutter-sm">
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">5. MEMORY</span>
+            <h3 class="font-title text-title-md text-dark-on-surface">Reflection Agent</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Post-trade lesson → StrategyMemory</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bottom Config Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+
+        <!-- LLMClient & Fallback Routing (6 cols) -->
+        <article class="lg:col-span-6 bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <header>
+            <h2 class="font-headline text-headline-md text-dark-on-surface">LLMClient Provider &amp; Fallback</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Local-first via Ollama with OpenRouter &amp; sklearn deterministic fallback</p>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-dark-on-surface-variant">Primary Provider</span>
+              <select class="bg-dark-surface-container-low border border-dark-outline-variant rounded px-gutter-sm py-gutter-xs font-mono text-mono-md text-dark-on-surface">
+                <option>Ollama (Local :11434)</option>
+                <option>OpenRouter API</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-dark-on-surface-variant">Model Identifier</span>
+              <select class="bg-dark-surface-container-low border border-dark-outline-variant rounded px-gutter-sm py-gutter-xs font-mono text-mono-md text-dark-on-surface">
+                <option>llama3.1:70b</option>
+                <option>deepseek-r1:32b</option>
+                <option>anthropic/claude-sonnet</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-dark-on-surface-variant">Timeout (ms)</span>
+              <input type="number" value="4000" class="bg-dark-surface-container-low border border-dark-outline-variant rounded px-gutter-sm py-gutter-xs font-mono text-mono-md text-dark-on-surface tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-dark-on-surface-variant">Fallback Behavior</span>
+              <select class="bg-dark-surface-container-low border border-dark-outline-variant rounded px-gutter-sm py-gutter-xs font-mono text-mono-md text-dark-on-surface">
+                <option>sklearn Predictor + HOLD</option>
+                <option>Strict HOLD</option>
+              </select>
+            </label>
+          </div>
+        </article>
+
+        <!-- Deterministic Risk Guardrails (6 cols) -->
+        <article class="lg:col-span-6 bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between">
+            <div>
+              <h2 class="font-headline text-headline-md text-dark-on-surface">Deterministic Risk Guardrails</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant">Pure function with hard veto power (never LLM-controlled)</p>
+            </div>
+            <span class="font-mono text-mono-sm bg-dark-error-container text-dark-on-error-container rounded-full px-gutter-sm py-gutter-xs">HARD LIMITS</span>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-dark-on-surface-variant">MIN_VOLUME_USD</span>
+              <input type="number" value="25000" class="bg-dark-surface-container-low border border-dark-outline-variant rounded px-gutter-sm py-gutter-xs font-mono text-mono-md text-dark-on-surface tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-dark-on-surface-variant">MAX_KELLY_FRACTION</span>
+              <input type="number" value="0.025" step="0.005" class="bg-dark-surface-container-low border border-dark-outline-variant rounded px-gutter-sm py-gutter-xs font-mono text-mono-md text-dark-on-surface tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-dark-on-surface-variant">MAX_SPREAD_CENTS</span>
+              <input type="number" value="3.0" step="0.5" class="bg-dark-surface-container-low border border-dark-outline-variant rounded px-gutter-sm py-gutter-xs font-mono text-mono-md text-dark-on-surface tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-dark-on-surface-variant">DAILY_DRAWDOWN_HALT</span>
+              <input type="number" value="5.0" step="0.5" class="bg-dark-surface-container-low border border-dark-outline-variant rounded px-gutter-sm py-gutter-xs font-mono text-mono-md text-dark-on-surface tabular-nums">
+            </label>
+          </div>
+        </article>
+      </div>
+
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,750 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polymarket Multi-Agent Workstation — PolyQuant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1f7a1d568cce5193===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB68E',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#9B4500',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-dark-surface">
+
+    <!-- Top Telemetry Bar -->
+    <header class="sticky top-0 z-20 bg-dark-surface-container-lowest border-b border-dark-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Brand + Safety Mode + Nav -->
+        <div class="flex items-center gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-dark-primary text-dark-on-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">candlestick_chart</span>
+            </span>
+            <div>
+              <div class="flex items-center gap-gutter-sm">
+                <h1 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">PolyQuant Workstation</h1>
+                <!-- COMPONENT: badge-warning -->
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs bg-dark-surface-variant text-dark-on-surface-variant rounded-full px-gutter-sm py-gutter-xs font-body text-label-sm">
+                  <span data-design-text-token="label-sm">PAPER MODE</span>
+                </span>
+              </div>
+              <p class="font-mono text-mono-sm text-dark-on-surface-variant flex items-center gap-gutter-xs">
+                <span class="inline-block w-2 h-2 rounded-full bg-dark-secondary" aria-hidden="true"></span>
+                <span>CLOB WS · LangGraph v2.3-wf · aiosqlite</span>
+              </p>
+            </div>
+          </div>
+
+          <nav aria-label="Workstation views" class="hidden xl:flex items-center gap-gutter-xs bg-dark-surface-container-low border border-dark-outline-variant rounded p-gutter-xs">
+            <a href="../trading-workstation/TradingWorkstation.html" aria-current="page" class="bg-dark-surface-container-high text-dark-on-surface rounded-sm px-gutter-sm py-gutter-xs font-body text-label-sm">Live Terminal</a>
+            <a href="../backtest-calibration/BacktestCalibration.html" class="text-dark-on-surface-variant hover:text-dark-on-surface rounded-sm px-gutter-sm py-gutter-xs font-body text-label-sm">Backtest &amp; Calibration</a>
+            <a href="../strategy-upgrade/StrategyUpgrade.html" class="text-dark-on-surface-variant hover:text-dark-on-surface rounded-sm px-gutter-sm py-gutter-xs font-body text-label-sm">Strategy Upgrade</a>
+            <a href="../agent-pipeline/AgentPipeline.html" class="text-dark-on-surface-variant hover:text-dark-on-surface rounded-sm px-gutter-sm py-gutter-xs font-body text-label-sm">Agent Pipeline</a>
+          </nav>
+        </div>
+
+        <!-- Live KPIs + Sparkline -->
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md pr-gutter-md border-r border-dark-outline-variant">
+            <div>
+              <span class="block font-body text-label-sm text-dark-on-surface-variant">Simulated Equity</span>
+              <div class="flex items-baseline gap-gutter-sm">
+                <span id="top-equity" class="font-mono text-headline-md text-dark-on-surface tabular-nums">$1,184.60</span>
+                <span id="top-pnl" class="font-mono text-mono-sm text-dark-secondary tabular-nums">+18.5%</span>
+              </div>
+            </div>
+            <!-- Inline SVG Sparkline -->
+            <svg width="96" height="32" viewBox="0 0 96 32" fill="none" aria-label="Equity sparkline" class="shrink-0">
+              <path d="M2 26 L12 24 L22 25 L32 19 L42 21 L52 15 L62 17 L72 11 L84 8 L94 4" stroke="#006A63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M2 26 L12 24 L22 25 L32 19 L42 21 L52 15 L62 17 L72 11 L84 8 L94 4 L94 32 L2 32 Z" fill="#99EFE5" fill-opacity="0.35"></path>
+            </svg>
+          </div>
+
+          <div class="flex items-center gap-gutter-lg">
+            <div>
+              <span class="block font-body text-label-sm text-dark-on-surface-variant">Win Rate</span>
+              <span id="top-winrate" class="font-mono text-title-md text-dark-on-surface tabular-nums">64.8%</span>
+            </div>
+            <div>
+              <span class="block font-body text-label-sm text-dark-on-surface-variant">Profit Factor</span>
+              <span id="top-pf" class="font-mono text-title-md text-dark-secondary tabular-nums">1.84</span>
+            </div>
+            <div>
+              <span class="block font-body text-label-sm text-dark-on-surface-variant">Rolling Sharpe</span>
+              <span id="top-sharpe" class="font-mono text-title-md text-dark-on-surface tabular-nums">1.42</span>
+            </div>
+          </div>
+
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="btn-refresh-ws" aria-label="Sync live order book" class="inline-flex items-center justify-center w-9 h-9 bg-dark-surface-container-lowest text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface rounded transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Workstation Grid -->
+    <main class="flex-1 w-full max-w-[1440px] mx-auto p-gutter-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+
+      <!-- LEFT PANEL: Market Monitor (3 cols on lg) -->
+      <aside class="lg:col-span-3 flex flex-col gap-gutter-md bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-dark-on-surface">Market Monitor</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Polymarket Gamma + CLOB</p>
+          </div>
+          <!-- COMPONENT: badge-numeric -->
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center bg-dark-surface-container-high text-dark-on-surface rounded-full px-gutter-sm py-gutter-xs font-mono text-mono-sm">
+            <span data-design-text-token="mono-sm">4</span>
+          </span>
+        </div>
+
+        <!-- COMPONENT: input-field-icon -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span class="sr-only font-body text-label-lg" data-design-text-token="label-lg">Filter active markets</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-2.5 pointer-events-none" aria-hidden="true">search</span>
+            <input id="market-search" type="search" placeholder="Filter active markets..." class="w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded pl-9 pr-gutter-sm py-gutter-sm font-body text-body-sm text-dark-on-surface focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+          </div>
+        </label>
+
+        <!-- Active Markets List -->
+        <div id="market-list" class="flex flex-col gap-gutter-sm">
+          <!-- Market 1 (Active) -->
+          <div role="button" tabindex="0" data-market-id="fed-jan" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="market-card bg-dark-surface-container-lowest border-2 border-dark-primary rounded-md p-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <header class="flex flex-col gap-gutter-xs mb-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant">MACRO · RATES</span>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs bg-dark-secondary-container text-dark-on-secondary-container rounded-full px-gutter-sm py-gutter-xs font-body text-label-sm">
+                  <span data-design-text-token="label-sm">CONF 78%</span>
+                </span>
+              </div>
+              <h3 class="font-title text-body-md font-semibold text-dark-on-surface" data-design-text-token="body-md">Fed Rate Cut ≥25bps in Jan?</h3>
+            </header>
+            <div class="flex items-center justify-between font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
+              <span>Mid <strong class="text-dark-on-surface">$0.64</strong></span>
+              <span>Vol $1.42M</span>
+              <span>Spd 1.2¢</span>
+            </div>
+          </div>
+
+          <!-- Market 2 -->
+          <div role="button" tabindex="0" data-market-id="cpi-dec" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="market-card bg-dark-surface-container-lowest border border-dark-outline-variant hover:border-dark-primary rounded-md p-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <header class="flex flex-col gap-gutter-xs mb-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant">MACRO · CPI</span>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs bg-dark-secondary-container text-dark-on-secondary-container rounded-full px-gutter-sm py-gutter-xs font-body text-label-sm">
+                  <span data-design-text-token="label-sm">CONF 65%</span>
+                </span>
+              </div>
+              <h3 class="font-title text-body-md font-semibold text-dark-on-surface" data-design-text-token="body-md">US CPI YoY ≤ 2.6% in Dec?</h3>
+            </header>
+            <div class="flex items-center justify-between font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
+              <span>Mid <strong class="text-dark-on-surface">$0.51</strong></span>
+              <span>Vol $680K</span>
+              <span>Spd 1.8¢</span>
+            </div>
+          </div>
+
+          <!-- Market 3 (Vetoed) -->
+          <div role="button" tabindex="0" data-market-id="btc-105k" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="market-card bg-dark-surface-container-lowest border border-dark-outline-variant hover:border-dark-primary rounded-md p-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <header class="flex flex-col gap-gutter-xs mb-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant">CRYPTO · BTC</span>
+                <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs bg-dark-error-container text-dark-on-error-container rounded-full px-gutter-sm py-gutter-xs font-body text-label-sm">
+                  <span data-design-text-token="label-sm">RISK VETO</span>
+                </span>
+              </div>
+              <h3 class="font-title text-body-md font-semibold text-dark-on-surface" data-design-text-token="body-md">BTC &gt; $105k by Dec 31?</h3>
+            </header>
+            <div class="flex items-center justify-between font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
+              <span>Mid <strong class="text-dark-on-surface">$0.38</strong></span>
+              <span>Vol $18.4K</span>
+              <span>Spd 4.5¢</span>
+            </div>
+          </div>
+
+          <!-- Market 4 -->
+          <div role="button" tabindex="0" data-market-id="eth-etf" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="market-card bg-dark-surface-container-lowest border border-dark-outline-variant hover:border-dark-primary rounded-md p-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <header class="flex flex-col gap-gutter-xs mb-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant">CRYPTO · ETF</span>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs bg-dark-surface-variant text-dark-on-surface-variant rounded-full px-gutter-sm py-gutter-xs font-body text-label-sm">
+                  <span data-design-text-token="label-sm">HOLD 52%</span>
+                </span>
+              </div>
+              <h3 class="font-title text-body-md font-semibold text-dark-on-surface" data-design-text-token="body-md">ETH ETF Net Inflow &gt; $1B?</h3>
+            </header>
+            <div class="flex items-center justify-between font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
+              <span>Mid <strong class="text-dark-on-surface">$0.47</strong></span>
+              <span>Vol $410K</span>
+              <span>Spd 2.1¢</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER COLUMN: Price/Equity Chart + Agent Reasoning Feed (5 cols on lg) -->
+      <section class="lg:col-span-5 flex flex-col gap-gutter-md">
+
+        <!-- Chart Card -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md shadow-sm">
+          <header class="flex flex-wrap items-start justify-between gap-gutter-sm mb-gutter-md">
+            <div>
+              <h2 id="active-market-title" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Fed Rate Cut ≥25bps in Jan?</h2>
+              <p id="active-market-meta" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                Mid $0.64 · LLM Fair $0.71 (+7.0¢ edge) · Best Bid $0.634 / Ask $0.646
+              </p>
+            </div>
+            <div class="inline-flex bg-dark-surface-container-low border border-dark-outline-variant rounded p-gutter-xs gap-gutter-xs" role="tablist" aria-label="Chart view">
+              <button type="button" data-chart-tab="price" class="chart-tab-btn bg-dark-surface-container-lowest text-dark-on-surface rounded-sm px-gutter-sm py-gutter-xs font-body text-label-sm shadow-sm">Market Price</button>
+              <button type="button" data-chart-tab="equity" class="chart-tab-btn text-dark-on-surface-variant hover:text-dark-on-surface rounded-sm px-gutter-sm py-gutter-xs font-body text-label-sm">Equity Curve</button>
+            </div>
+          </header>
+
+          <!-- SVG Chart Area -->
+          <div class="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded p-gutter-sm">
+            <svg id="main-chart-svg" viewBox="0 0 520 180" class="w-full h-44" role="img" aria-label="Polymarket price vs LLM fair probability">
+              <!-- Horizontal gridlines -->
+              <line x1="36" y1="24" x2="508" y2="24" stroke="#DDC1B3" stroke-dasharray="3 3" stroke-width="1"></line>
+              <line x1="36" y1="68" x2="508" y2="68" stroke="#DDC1B3" stroke-dasharray="3 3" stroke-width="1"></line>
+              <line x1="36" y1="112" x2="508" y2="112" stroke="#DDC1B3" stroke-dasharray="3 3" stroke-width="1"></line>
+              <line x1="36" y1="156" x2="508" y2="156" stroke="#DDC1B3" stroke-width="1"></line>
+              <!-- Y-axis labels -->
+              <text x="4" y="28" fill="#564338" font-family="Geist Mono, monospace" font-size="10">0.80</text>
+              <text x="4" y="72" fill="#564338" font-family="Geist Mono, monospace" font-size="10">0.65</text>
+              <text x="4" y="116" fill="#564338" font-family="Geist Mono, monospace" font-size="10">0.50</text>
+              <text x="4" y="160" fill="#564338" font-family="Geist Mono, monospace" font-size="10">0.35</text>
+              <!-- LLM Fair Value dashed line -->
+              <path id="chart-fair-line" d="M36 96 L104 90 L172 86 L240 72 L308 66 L376 58 L444 52 L504 48" fill="none" stroke="#903F00" stroke-width="2" stroke-dasharray="5 4"></path>
+              <!-- Market Mid-Price solid line -->
+              <path id="chart-price-line" d="M36 118 L104 114 L172 108 L240 102 L308 92 L376 86 L444 76 L504 71" fill="none" stroke="#006A63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <!-- End point markers -->
+              <circle cx="504" cy="48" r="4" fill="#903F00"></circle>
+              <circle cx="504" cy="71" r="4" fill="#006A63"></circle>
+            </svg>
+            <div class="flex items-center justify-between pt-gutter-xs px-gutter-xs font-mono text-mono-sm text-dark-on-surface-variant">
+              <div class="flex items-center gap-gutter-md">
+                <span class="inline-flex items-center gap-gutter-xs"><span class="w-3 h-0.5 bg-dark-secondary inline-block"></span> Market Mid ($0.64)</span>
+                <span class="inline-flex items-center gap-gutter-xs"><span class="w-3 h-0.5 bg-dark-primary inline-block"></span> LLM Fair ($0.71)</span>
+              </div>
+              <span>Tick Replay: 24h</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Agent Reasoning Feed -->
+        <article class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-dark-on-surface">Agent Reasoning Feed</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant">LangGraph cyclic trace · Ollama / OpenRouter</p>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">cycle #418</span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- 1. Market Signal Agent -->
+            <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-title text-label-lg text-dark-on-surface flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">query_stats</span>
+                  Market Signal Agent
+                </span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">142ms · llama3.1</span>
+              </div>
+              <p class="font-body text-body-sm text-dark-on-surface text-pretty">
+                Order-book bid imbalance +14% at $0.63–$0.64; 4h momentum slope +0.021. Estimated probability <strong class="font-mono">0.71 ± 0.06</strong>.
+              </p>
+            </div>
+
+            <!-- 2. OSINT / News Agent -->
+            <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-title text-label-lg text-dark-on-surface flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">newspaper</span>
+                  OSINT / News Agent
+                </span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">318ms · GDELT + NewsAPI</span>
+              </div>
+              <p class="font-body text-body-sm text-dark-on-surface text-pretty">
+                3 dovish Fed governor remarks in last 4h; media narrative implies 76% cut odds vs 64% Polymarket mid (<strong class="font-mono text-dark-secondary">+12% divergence</strong>).
+              </p>
+            </div>
+
+            <!-- 3. Risk Agent (Deterministic) -->
+            <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-title text-label-lg text-dark-on-surface flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[16px] text-dark-on-surface" aria-hidden="true">shield</span>
+                  Risk Agent (Deterministic Guardrail)
+                </span>
+                <span class="font-mono text-mono-sm text-dark-secondary tabular-nums">2ms · Pure Rule</span>
+              </div>
+              <p class="font-body text-body-sm text-dark-on-surface text-pretty">
+                Kelly fraction 0.084 → capped at 2.0% bankroll (<strong class="font-mono">$20.00</strong>). Volume $1.42M clears $25k floor. <strong class="text-dark-secondary">APPROVED</strong>.
+              </p>
+            </div>
+
+            <!-- 4. Arbiter / Portfolio Agent -->
+            <div class="bg-dark-secondary-container/40 border border-dark-secondary/30 rounded p-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-title text-label-lg text-dark-on-surface flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">gavel</span>
+                  Arbiter / Portfolio Agent
+                </span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">prompt #8f3a1c</span>
+              </div>
+              <p class="font-body text-body-sm text-dark-on-surface text-pretty">
+                Emit <strong class="font-mono text-dark-secondary">BUY YES @ $0.64</strong>, size 31 shares ($19.84). Stop-loss $0.54. Paper order queued.
+              </p>
+            </div>
+
+            <!-- 5. Reflection Agent (Post-Trade) -->
+            <div class="bg-dark-surface-variant/40 border border-dark-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-title text-label-lg text-dark-on-surface flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">psychology</span>
+                  Reflection Agent (Memory #42)
+                </span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">post-trade</span>
+              </div>
+              <p class="font-body text-body-sm text-dark-on-surface text-pretty">
+                Prior low-volume crypto contracts (&lt;$25k) suffered 4.5¢ slippage. Proposing MIN_VOLUME patch v2.4-wf.
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- RIGHT PANEL: Simulation Console & Strategy Upgrade Loop (4 cols on lg) -->
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+
+        <!-- Simulation Console -->
+        <article class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-dark-on-surface">Simulation Console</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant">marketlens L2 replay · walk-forward</p>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">seed 42</span>
+          </header>
+
+          <!-- Capital & Risk Parameters -->
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Capital ($)</span>
+              <input id="sim-capital" type="number" value="1000" min="50" step="50" inputmode="numeric" class="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded px-gutter-sm py-gutter-xs font-mono text-mono-md text-dark-on-surface tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-dark-on-surface-variant">Max Pos (%)</span>
+              <input id="sim-max-pos" type="number" value="2.5" min="0.5" max="10" step="0.5" inputmode="decimal" class="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded px-gutter-sm py-gutter-xs font-mono text-mono-md text-dark-on-surface tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-dark-on-surface-variant">Min Edge (%)</span>
+              <input id="sim-min-edge" type="number" value="5.0" min="1" max="20" step="0.5" inputmode="decimal" class="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded px-gutter-sm py-gutter-xs font-mono text-mono-md text-dark-on-surface tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+            </label>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="btn-run-backtest" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container rounded px-gutter-md py-gutter-sm font-body text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-lg">Run Backtest</span>
+          </button>
+
+          <!-- Honest Metrics Grid -->
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs border-t border-dark-outline-variant">
+            <div class="bg-dark-surface-container-low rounded p-gutter-sm">
+              <span class="block font-body text-label-sm text-dark-on-surface-variant">Profit Factor</span>
+              <span id="sim-pf" class="font-mono text-headline-md text-dark-secondary tabular-nums">1.84</span>
+            </div>
+            <div class="bg-dark-surface-container-low rounded p-gutter-sm">
+              <span class="block font-body text-label-sm text-dark-on-surface-variant">Win Rate (OOS)</span>
+              <span id="sim-wr" class="font-mono text-headline-md text-dark-on-surface tabular-nums">64.8%</span>
+            </div>
+            <div class="bg-dark-surface-container-low rounded p-gutter-sm">
+              <span class="block font-body text-label-sm text-dark-on-surface-variant">Max Drawdown</span>
+              <span id="sim-dd" class="font-mono text-headline-md text-dark-error tabular-nums">-6.4%</span>
+            </div>
+            <div class="bg-dark-surface-container-low rounded p-gutter-sm">
+              <span class="block font-body text-label-sm text-dark-on-surface-variant">Net PnL</span>
+              <span id="sim-pnl" class="font-mono text-headline-md text-dark-secondary tabular-nums">+$184.60</span>
+            </div>
+          </div>
+
+          <!-- Calibration Plot -->
+          <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded p-gutter-sm">
+            <div class="flex items-center justify-between mb-gutter-xs">
+              <span class="font-title text-label-lg text-dark-on-surface">Calibration (Predicted vs Actual)</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">ECE 4.1%</span>
+            </div>
+            <svg viewBox="0 0 280 110" class="w-full h-24" role="img" aria-label="Probability calibration curve">
+              <!-- Perfect diagonal -->
+              <line x1="24" y1="92" x2="264" y2="12" stroke="#897267" stroke-dasharray="4 3" stroke-width="1.2"></line>
+              <!-- Model calibration curve -->
+              <path d="M24 92 L72 78 L120 62 L168 48 L216 32 L264 16" fill="none" stroke="#006A63" stroke-width="2.2"></path>
+              <circle cx="72" cy="78" r="3" fill="#006A63"></circle>
+              <circle cx="120" cy="62" r="3" fill="#006A63"></circle>
+              <circle cx="168" cy="48" r="3" fill="#006A63"></circle>
+              <circle cx="216" cy="32" r="3" fill="#006A63"></circle>
+              <circle cx="264" cy="16" r="3" fill="#006A63"></circle>
+              <text x="24" y="106" fill="#564338" font-family="Geist Mono, monospace" font-size="9">0%</text>
+              <text x="136" y="106" fill="#564338" font-family="Geist Mono, monospace" font-size="9">50%</text>
+              <text x="246" y="106" fill="#564338" font-family="Geist Mono, monospace" font-size="9">100%</text>
+            </svg>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">
+              Optimizing Profit Factor &amp; calibration; &gt;80% win rates indicate overfitting.
+            </p>
+          </div>
+        </article>
+
+        <!-- Strategy Upgrade Loop -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Strategy Upgrade Loop</h3>
+              <p id="upgrade-subtitle" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Patch v2.3-wf → v2.4-wf</p>
+            </div>
+            <span id="upgrade-status-badge" class="font-mono text-mono-sm bg-dark-surface-variant text-dark-on-surface-variant rounded-full px-gutter-sm py-gutter-xs">READY</span>
+          </header>
+
+          <div class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded p-gutter-sm font-mono text-mono-sm overflow-x-auto">
+            <div class="text-dark-error">- MIN_VOLUME = 10_000</div>
+            <div class="text-dark-secondary">+ MIN_VOLUME = 25_000  # filter illiquid</div>
+            <div class="text-dark-secondary">+ if osint_div &lt; 0.05: size *= 0.5</div>
+          </div>
+
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <span id="upgrade-delta" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Est. PF 1.84 → 2.03</span>
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" id="btn-apply-upgrade" class="inline-flex items-center justify-center gap-gutter-sm bg-dark-secondary text-dark-on-secondary hover:opacity-90 rounded px-gutter-md py-gutter-sm font-body text-label-lg transition-opacity duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_fix_high</span>
+              <span data-design-text-token="label-lg">Apply &amp; Re-Backtest</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Compact Trade Log -->
+        <article class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md shadow-sm">
+          <div class="flex items-center justify-between mb-gutter-sm">
+            <h3 class="font-title text-title-md text-dark-on-surface">Recent Paper Trades</h3>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">142 total</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-dark-outline-variant font-body text-label-sm text-dark-on-surface-variant">
+                  <th class="py-gutter-xs pr-gutter-sm">Market</th>
+                  <th class="py-gutter-xs pr-gutter-sm">Side</th>
+                  <th class="py-gutter-xs pr-gutter-sm text-right">Entry</th>
+                  <th class="py-gutter-xs text-right">PnL</th>
+                </tr>
+              </thead>
+              <tbody class="font-mono text-mono-sm tabular-nums divide-y divide-dark-outline-variant/50">
+                <tr>
+                  <td class="py-gutter-xs pr-gutter-sm font-body text-body-sm text-dark-on-surface">Fed Jan Cut</td>
+                  <td class="py-gutter-xs pr-gutter-sm text-dark-secondary">YES</td>
+                  <td class="py-gutter-xs pr-gutter-sm text-right">$0.64</td>
+                  <td class="py-gutter-xs text-right text-dark-secondary">+$24.80</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-xs pr-gutter-sm font-body text-body-sm text-dark-on-surface">US CPI ≤2.6%</td>
+                  <td class="py-gutter-xs pr-gutter-sm text-dark-secondary">YES</td>
+                  <td class="py-gutter-xs pr-gutter-sm text-right">$0.51</td>
+                  <td class="py-gutter-xs text-right text-dark-secondary">+$16.40</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-xs pr-gutter-sm font-body text-body-sm text-dark-on-surface">ETH ETF &gt;$1B</td>
+                  <td class="py-gutter-xs pr-gutter-sm text-dark-error">NO</td>
+                  <td class="py-gutter-xs pr-gutter-sm text-right">$0.53</td>
+                  <td class="py-gutter-xs text-right text-dark-error">-$11.20</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const markets = {
+        'fed-jan': {
+          title: 'Fed Rate Cut ≥25bps in Jan?',
+          meta: 'Mid $0.64 · LLM Fair $0.71 (+7.0¢ edge) · Best Bid $0.634 / Ask $0.646',
+          pricePath: 'M36 118 L104 114 L172 108 L240 102 L308 92 L376 86 L444 76 L504 71',
+          fairPath: 'M36 96 L104 90 L172 86 L240 72 L308 66 L376 58 L444 52 L504 48'
+        },
+        'cpi-dec': {
+          title: 'US CPI YoY ≤ 2.6% in Dec?',
+          meta: 'Mid $0.51 · LLM Fair $0.58 (+7.0¢ edge) · Best Bid $0.501 / Ask $0.519',
+          pricePath: 'M36 126 L104 120 L172 124 L240 112 L308 108 L376 104 L444 98 L504 94',
+          fairPath: 'M36 110 L104 104 L172 100 L240 92 L308 88 L376 82 L444 78 L504 74'
+        },
+        'btc-105k': {
+          title: 'BTC > $105k by Dec 31?',
+          meta: 'Mid $0.38 · Risk VETO (Vol $18.4K < $25K floor) · Spread 4.5¢',
+          pricePath: 'M36 130 L104 142 L172 128 L240 136 L308 120 L376 132 L444 126 L504 122',
+          fairPath: 'M36 126 L104 128 L172 124 L240 126 L308 122 L376 124 L444 120 L504 118'
+        },
+        'eth-etf': {
+          title: 'ETH ETF Net Inflow > $1B?',
+          meta: 'Mid $0.47 · LLM Fair $0.49 (+2.0¢ edge < 5% min) · HOLD',
+          pricePath: 'M36 110 L104 112 L172 106 L240 108 L308 104 L376 106 L444 102 L504 100',
+          fairPath: 'M36 106 L104 104 L172 102 L240 102 L308 100 L376 98 L444 98 L504 96'
+        }
+      };
+
+      const marketCards = document.querySelectorAll('.market-card');
+      const titleEl = document.getElementById('active-market-title');
+      const metaEl = document.getElementById('active-market-meta');
+      const priceLine = document.getElementById('chart-price-line');
+      const fairLine = document.getElementById('chart-fair-line');
+      const searchInput = document.getElementById('market-search');
+
+      marketCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          const id = card.getAttribute('data-market-id');
+          const data = markets[id];
+          if (!data) return;
+
+          marketCards.forEach(function (c) {
+            c.classList.remove('border-2', 'border-dark-primary');
+            c.classList.add('border', 'border-dark-outline-variant');
+          });
+          card.classList.remove('border', 'border-dark-outline-variant');
+          card.classList.add('border-2', 'border-dark-primary');
+
+          titleEl.textContent = data.title;
+          metaEl.textContent = data.meta;
+          priceLine.setAttribute('d', data.pricePath);
+          fairLine.setAttribute('d', data.fairPath);
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          const q = searchInput.value.trim().toLowerCase();
+          marketCards.forEach(function (card) {
+            const text = card.textContent.toLowerCase();
+            card.style.display = text.includes(q) ? '' : 'none';
+          });
+        });
+      }
+
+      // Chart tab switching
+      const chartTabs = document.querySelectorAll('.chart-tab-btn');
+      chartTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          chartTabs.forEach(function (b) {
+            b.classList.remove('bg-dark-surface-container-lowest', 'text-dark-on-surface', 'shadow-sm');
+            b.classList.add('text-dark-on-surface-variant');
+          });
+          btn.classList.add('bg-dark-surface-container-lowest', 'text-dark-on-surface', 'shadow-sm');
+          btn.classList.remove('text-dark-on-surface-variant');
+
+          const mode = btn.getAttribute('data-chart-tab');
+          if (mode === 'equity') {
+            priceLine.setAttribute('d', 'M36 144 L104 132 L172 136 L240 110 L308 98 L376 82 L444 58 L504 38');
+            fairLine.setAttribute('d', 'M36 144 L504 144');
+          } else {
+            priceLine.setAttribute('d', 'M36 118 L104 114 L172 108 L240 102 L308 92 L376 86 L444 76 L504 71');
+            fairLine.setAttribute('d', 'M36 96 L104 90 L172 86 L240 72 L308 66 L376 58 L444 52 L504 48');
+          }
+        });
+      });
+
+      // Simulation & Upgrade Loop interactive handlers
+      let upgraded = false;
+      function recalcSimulation() {
+        const cap = Math.max(50, parseFloat(document.getElementById('sim-capital').value) || 1000);
+        const pf = upgraded ? 2.03 : 1.84;
+        const wr = upgraded ? '66.2%' : '64.8%';
+        const dd = upgraded ? '-4.9%' : '-6.4%';
+        const retPct = upgraded ? 0.214 : 0.1846;
+        const pnl = cap * retPct;
+        const equity = cap + pnl;
+
+        document.getElementById('sim-pf').textContent = pf.toFixed(2);
+        document.getElementById('sim-wr').textContent = wr;
+        document.getElementById('sim-dd').textContent = dd;
+        document.getElementById('sim-pnl').textContent = '+$' + pnl.toFixed(2);
+        document.getElementById('top-equity').textContent = '$' + equity.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById('top-pnl').textContent = '+' + (retPct * 100).toFixed(1) + '%';
+        document.getElementById('top-winrate').textContent = wr;
+        document.getElementById('top-pf').textContent = pf.toFixed(2);
+        document.getElementById('top-sharpe').textContent = upgraded ? '1.61' : '1.42';
+      }
+
+      document.getElementById('btn-run-backtest').addEventListener('click', recalcSimulation);
+
+      document.getElementById('btn-apply-upgrade').addEventListener('click', function () {
+        upgraded = true;
+        document.getElementById('upgrade-status-badge').textContent = 'APPLIED v2.4-wf';
+        document.getElementById('upgrade-delta').textContent = 'PF 1.84 → 2.03 (OOS)';
+        recalcSimulation();
+      });
+    })();
+  </script>
+
+
+</body></html>

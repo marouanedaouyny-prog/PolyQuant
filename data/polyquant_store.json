@@ -1,0 +1,160 @@
+{
+  "upgraded": true,
+  "simParams": {
+    "capital": 1000,
+    "maxPosPct": 2.5,
+    "minEdgePct": 5
+  },
+  "pipelineConfig": {
+    "primaryProvider": "Built-in AI Proxy",
+    "customBaseUrl": "",
+    "modelIdentifier": "gemini-4-hydrogen",
+    "timeoutMs": 4000,
+    "fallbackBehavior": "sklearn Predictor + HOLD",
+    "minVolumeUsd": 25000,
+    "maxKellyFraction": 0.025,
+    "maxSpreadCents": 3,
+    "dailyDrawdownHaltPct": 5
+  },
+  "runIdCounter": 46,
+  "cycleNumber": 418,
+  "paperTrades": [],
+  "lastCycleResult": null,
+  "realBacktest": {
+    "ranAt": "2026-12-09T19:28:16.896Z",
+    "source": "POLYMARKET_GAMMA_CLOSED",
+    "marketsEvaluated": 11,
+    "tradesTaken": 1,
+    "wins": 0,
+    "losses": 1,
+    "winRatePct": 0,
+    "profitFactor": 0,
+    "netPnlUsd": -25,
+    "maxDrawdownPct": -2.5,
+    "brierScore": 0.171,
+    "results": [
+      {
+        "id": "253591",
+        "title": "Will Donald Trump win the 2024 US Presidential Election?",
+        "volumeUsd": 1531479285,
+        "entryMidPrice": 0.405,
+        "estimatedFairProb": 0.356,
+        "outcome": "YES",
+        "action": "SKIPPED",
+        "pnlUsd": 0,
+        "brierTerm": 0.4147
+      },
+      {
+        "id": "253597",
+        "title": "Will Kamala Harris win the 2024 US Presidential Election?",
+        "volumeUsd": 1037039118,
+        "entryMidPrice": 0.155,
+        "estimatedFairProb": 0.187,
+        "outcome": "NO",
+        "action": "SKIPPED",
+        "pnlUsd": 0,
+        "brierTerm": 0.035
+      },
+      {
+        "id": "511754",
+        "title": "Will Donald Trump be inaugurated?",
+        "volumeUsd": 400409527,
+        "entryMidPrice": 0.544,
+        "estimatedFairProb": 0.527,
+        "outcome": "YES",
+        "action": "SKIPPED",
+        "pnlUsd": 0,
+        "brierTerm": 0.2237
+      },
+      {
+        "id": "2169995",
+        "title": "MicroStrategy sells any Bitcoin by May 31, 2026?",
+        "volumeUsd": 375813105,
+        "entryMidPrice": 0.365,
+        "estimatedFairProb": 0.449,
+        "outcome": "NO",
+        "action": "BUY_YES",
+        "pnlUsd": -25,
+        "brierTerm": 0.2016
+      },
+      {
+        "id": "512340",
+        "title": "Will Nicolae Ciucă win the 2024 Romanian Presidential election?",
+        "volumeUsd": 326507671,
+        "entryMidPrice": 0.067,
+        "estimatedFairProb": 0.068,
+        "outcome": "NO",
+        "action": "SKIPPED",
+        "pnlUsd": 0,
+        "brierTerm": 0.0046
+      },
+      {
+        "id": "1640919",
+        "title": "US forces enter Iran by April 30?",
+        "volumeUsd": 269049107,
+        "entryMidPrice": 0.565,
+        "estimatedFairProb": 0.576,
+        "outcome": "YES",
+        "action": "SKIPPED",
+        "pnlUsd": 0,
+        "brierTerm": 0.1798
+      },
+      {
+        "id": "546814",
+        "title": "Will Zelenskyy wear a suit before July?",
+        "volumeUsd": 242231180,
+        "entryMidPrice": 0.175,
+        "estimatedFairProb": 0.218,
+        "outcome": "NO",
+        "action": "SKIPPED",
+        "pnlUsd": 0,
+        "brierTerm": 0.0475
+      },
+      {
+        "id": "601697",
+        "title": "Fed decreases interest rates by 50+ bps after January 2026 meeting?",
+        "volumeUsd": 235065167,
+        "entryMidPrice": 0.115,
+        "estimatedFairProb": 0.118,
+        "outcome": "NO",
+        "action": "SKIPPED",
+        "pnlUsd": 0,
+        "brierTerm": 0.0139
+      },
+      {
+        "id": "601700",
+        "title": "Fed increases interest rates by 25+ bps after January 2026 meeting?",
+        "volumeUsd": 216455743,
+        "entryMidPrice": 0.028,
+        "estimatedFairProb": 0.05,
+        "outcome": "NO",
+        "action": "SKIPPED",
+        "pnlUsd": 0,
+        "brierTerm": 0.0025
+      },
+      {
+        "id": "2270330",
+        "title": "US x Iran permanent peace deal by June 15, 2026?",
+        "volumeUsd": 177370818,
+        "entryMidPrice": 0.145,
+        "estimatedFairProb": 0.138,
+        "outcome": "YES",
+        "action": "SKIPPED",
+        "pnlUsd": 0,
+        "brierTerm": 0.743
+      },
+      {
+        "id": "558938",
+        "title": "Will Argentina win the 2026 FIFA World Cup?",
+        "volumeUsd": 174315688,
+        "entryMidPrice": 0.105,
+        "estimatedFairProb": 0.107,
+        "outcome": "NO",
+        "action": "SKIPPED",
+        "pnlUsd": 0,
+        "brierTerm": 0.0114
+      }
+    ],
+    "note": "Graded 11 real resolved Polymarket contracts using pre-settlement CLOB midpoint histories (causal lookback only)."
+  }
+}

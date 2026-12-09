@@ -1,0 +1,6 @@
+{
+  "name": "PolyQuant Workstation",
+  "description": "Multi-agent Polymarket quantitative trading workstation featuring live market monitoring, LangGraph agent reasoning traces, walk-forward backtesting, probability calibration analytics, and reflection-driven strategy upgrades.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
